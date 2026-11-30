@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusOS | Next-Gen Smart Digital Campus</title>
+    <!-- Google Fonts & Lucide Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome / Boxicons Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Modular CSS Files -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/modules.css">
+    <link rel="stylesheet" href="css/extras.css">
+</head>
+<body>
+    <!-- Emergency Campus Broadcast Ticker -->
+    <aside class="broadcast-ticker" id="broadcastTicker">
+        <div class="ticker-content">
+            <span class="ticker-badge"><i class="fa-solid fa-bullhorn"></i> CAMPUS ALERT</span>
+            <span id="tickerText">Campus placement registrations for Google & Microsoft close tonight at 11:59 PM. Submit resumes in Placement Hub!</span>
+        </div>
+        <button class="ticker-close" id="closeTickerBtn"><i class="fa-solid fa-xmark"></i></button>
+    </aside>
+
+    <!-- App Container -->
+    <div class="app-layout">
+        
+        <!-- SIDEBAR NAVIGATION -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="brand-logo">
+                    <div class="logo-icon">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h2>Campus<span>OS</span></h2>
+                        <span class="sub-badge">v2.4 Enterprise</span>
+                    </div>
+                </div>
+                <button class="mobile-sidebar-close" id="mobileSidebarClose"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <!-- User Quick Info Card -->
+            <div class="sidebar-user-card">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=80" alt="Avatar" class="user-avatar" id="sidebarAvatar">
+                <div class="user-info">
+                    <h4 id="sidebarUserName">Ananya Verma</h4>
+                    <p id="sidebarUserRoll">CS21B108 • Sem 6</p>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="sidebar-nav">
+                <div class="nav-section-title">CORE MODULES</div>
+                <ul class="nav-list">
+                    <li class="nav-item active" data-view="dashboard">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <span>Dashboard</span>
+                        <span class="badge live-badge">Live</span>
+                    </li>
+                    <li class="nav-item" data-view="academics">
+                        <i class="fa-solid fa-book-open"></i>
+                        <span>Academics & Attendance</span>
+                        <span class="badge badge-accent" id="navAttendanceBadge">83%</span>
+                    </li>
+                    <li class="nav-item" data-view="placement">
+                        <i class="fa-solid fa-briefcase"></i>
+                        <span>Placement & Careers</span>
+                        <span class="badge badge-warning">4 Drives</span>
+                    </li>
+                    <li class="nav-item" data-view="events">
+                        <i class="fa-solid fa-calendar-star"></i>
+                        <span>Events & Clubs</span>
+                        <span class="badge badge-info">Hackathon</span>
+                    </li>
+                    <li class="nav-item" data-view="notices">
+                        <i class="fa-solid fa-bell"></i>
+                        <span>Notice Board</span>
+                    </li>
+                    <li class="nav-item" data-view="lostFound">
+                        <i class="fa-solid fa-magnifying-glass-location"></i>
+                        <span>Lost & Found</span>
+                    </li>
+                    <li class="nav-item" data-view="studyHub">
+                        <i class="fa-solid fa-hourglass-half"></i>
+                        <span>Study Hub</span>
+                        <span class="badge badge-ai">NEW</span>
+                    </li>
+                    <li class="nav-item" data-view="smartCampus">
+                        <i class="fa-solid fa-tower-broadcast"></i>
+                        <span>Campus Intelligence</span>
+                        <span class="badge badge-ai">NEW</span>
+                    </li>
+                </ul>
+
+                <div class="nav-section-title">CAMPUS NETWORK</div>
+                <ul class="nav-list">
+                    <li><a class="nav-item" href="connect.html"><i class="fa-solid fa-user-group"></i><span>Connect with Peers</span></a></li>
+                    <li><a class="nav-item" href="skill-exchange.html"><i class="fa-solid fa-chalkboard-user"></i><span>Skill Exchange</span><span class="badge badge-ai">EARN</span></a></li>
+                    <li><a class="nav-item" href="notes.html"><i class="fa-solid fa-file-lines"></i><span>Notes Commons</span></a></li>
+                    <li><a class="nav-item" href="messages.html"><i class="fa-solid fa-comments"></i><span>Campus Chats</span></a></li>
+                    <li><a class="nav-item" href="alumni.html"><i class="fa-solid fa-user-graduate"></i><span>Alumni Network</span></a></li>
+                    <li><a class="nav-item" href="campus-quests.html"><i class="fa-solid fa-wand-magic-sparkles"></i><span>CampusOS Originals</span></a></li>
+                    <li><a class="nav-item" href="signup.html"><i class="fa-solid fa-user-plus"></i><span>Create Account</span></a></li>
+                </ul>
+
+                <div class="nav-section-title">AI & UTILITIES</div>
+                <ul class="nav-list">
+                    <li class="nav-item ai-nav-item" data-view="aiAssistant">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>Nova Campus AI</span>
+                                                <span class="badge badge-ai"><i class="fa-solid fa-sparkles"></i> AI</span>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-role-box" style="display:flex;gap:8px;flex-wrap:wrap">
+                <a class="btn btn-primary" href="signup.html" style="flex:1;text-align:center">Create Account</a>
+                <a class="btn btn-outline" href="login.html" style="flex:1;text-align:center">Sign In</a>
+            </div>
+
+            <!-- Role Simulator Box (RBAC) -->
+            <div class="sidebar-role-box">
+                <div class="role-box-header">
+                    <small>SIMULATE RBAC ROLE</small>
+                </div>
+                <select id="roleSelector" class="form-select role-dropdown">
+                    <option value="student" selected>🎓 Student View</option>
+                    <option value="faculty">👨‍🏫 Faculty View</option>
+                    <option value="placement">💼 Placement Officer</option>
+                    <option value="admin">⚙️ Campus Admin</option>
+                </select>
+                <p class="role-desc" id="roleDescription">Full access to courses, attendance, placements, and club passes.</p>
+            </div>
+        </aside>
+
+        <!-- MAIN VIEW WRAPPER -->
+        <main class="main-wrapper">
+            <!-- TOP NAVBAR -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="mobile-toggle-btn" id="mobileMenuBtn">
+                        <i class="fa-solid fa-bars-staggered"></i>
+                    </button>
+                    <div class="search-bar-container">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" id="globalSearchInput" placeholder="Quick search courses, notices, companies, professors (Ctrl + K)...">
+                        <kbd class="search-kbd">/</kbd>
+                    </div>
+                </div>
+
+                <div class="topbar-right">
+                    <!-- Date & Campus Clock -->
+                    <div class="campus-clock">
+                        <i class="fa-regular fa-clock"></i>
+                        <span id="liveTime">09:41 AM</span>
+                        <span class="clock-divider">•</span>
+                        <span id="liveDate">Mon, 19 Nov</span>
+                    </div>
+
+                    <!-- Theme Toggle -->
+                    <button class="icon-btn theme-toggle" id="themeToggleBtn" title="Toggle Dark/Light Mode">
+                        <i class="fa-solid fa-moon" id="themeIcon"></i>
+                    </button>
+
+                    <!-- Notifications Dropdown Trigger -->
+                    <div class="notif-dropdown-wrapper">
+                        <button class="icon-btn notif-btn" id="notifBtn" title="Notifications">
+                            <i class="fa-regular fa-bell"></i>
+                            <span class="notif-indicator"></span>
+                        </button>
+                        <div class="notif-menu" id="notifMenu">
+                            <div class="notif-menu-header">
+                                <h4>Notifications</h4>
+                                <span class="badge" id="unreadNotifCount">3 New</span>
+                            </div>
+                            <div class="notif-list" id="notifList">
+                                <!-- Populated dynamically -->
+                            </div>
+                            <div class="notif-footer">
+                                <a href="#" id="markAllReadBtn">Mark all as read</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick AI Floating Trigger in Navbar -->
+                    <button class="btn btn-outline-ai" id="navbarAiBtn">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>Ask Nova</span>
+                    </button>
+
+                    <!-- Profile Avatar -->
+                    <a class="topbar-profile" id="profileDropdownBtn" href="login.html" title="Sign in / Account">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=160&q=80" alt="Avatar" class="avatar-small">
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </a>
+            </header>
+
+            <!-- DYNAMIC VIEW CONTAINER (Loaded via JS Modules) -->
+            <div class="content-area" id="contentArea">
+                <!-- Content will be injected dynamically by JavaScript -->
+            </div>
+        </main>
+    </div>
+
+    <!-- UNIVERSAL MODAL WRAPPER (Used for QR Passes, Job Details, Claim Forms) -->
+    <div class="modal-backdrop" id="universalModalBackdrop">
+        <div class="modal-card" id="universalModalCard">
+            <button class="modal-close-btn" id="universalModalClose"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-body" id="universalModalBody">
+                <!-- Injected dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div class="toast-stack" id="toastStack"></div>
+
+    <!-- SCRIPTS (Modular JavaScript Architecture) -->
+    <!-- QR Code Generator CDN for Digital Event Passes -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    
+    <!-- Application Scripts -->
+    <script src="js/mockdata.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/components/theme.js"></script>
+    <script src="js/components/toast.js"></script>
+    <script src="js/components/modal.js"></script>
+    <script src="js/modules/dashboard.js"></script>
+    <script src="js/modules/academics.js"></script>
+    <script src="js/modules/placement.js"></script>
+    <script src="js/modules/events.js"></script>
+    <script src="js/modules/lostFound.js"></script>
+    <script src="js/modules/notices.js"></script>
+    <script src="js/modules/aiAssistant.js"></script>
+    <script src="js/modules/smartCampus.js"></script>
+    <script src="js/modules/studyHub.js"></script>
+    <script src="js/components/palette.js"></script>
+    <script src="js/components/enhance.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/sessionProfile.js"></script>
+</body>
+</html>
