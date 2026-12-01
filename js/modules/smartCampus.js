@@ -86,8 +86,8 @@ const SmartCampusModule = {
                         <div><h2>Skill Passport</h2><p>One profile for projects, certificates and achievements</p></div>
                     </div>
                     <div class="smart-pass-preview">
-                        <div class="smart-pass-avatar">AV</div>
-                        <div><strong>Ananya Verma</strong><span>Student • CSE • Sample profile</span><small>Projects · DSA · Hackathons · Certificates</small></div>
+                        <div class="smart-pass-avatar" id="smartPassportInitials">CS</div>
+                        <div><strong id="smartPassportName">Campus Student</strong><span id="smartPassportCourse">Student • CampusOS</span><small>Projects · DSA · Hackathons · Certificates</small></div>
                     </div>
                     <button class="btn btn-secondary smart-action" id="passportGenerate"><i class="fa-solid fa-qrcode"></i> Preview shareable passport</button>
                     <div class="smart-result" id="passportResult">Demo preview only. Digital signatures and verification require a secure backend.</div>
@@ -133,12 +133,12 @@ const SmartCampusModule = {
     },
 
     pulseCards() {
-        const places = [
-            ["Library", "68%", "Moderate", "fa-book-open", "green"],
-            ["Canteen queue", "12 min", "Medium", "fa-utensils", "yellow"],
-            ["Empty classrooms", "3 rooms", "Available", "fa-chalkboard", "blue"],
-            ["Campus bus", "Gate 2", "Moving", "fa-bus", "purple"]
+        const samples = [
+            [["Library", "68%", "Moderate", "fa-book-open", "green"], ["Canteen queue", "12 min", "Medium", "fa-utensils", "yellow"], ["Empty classrooms", "3 rooms", "Available", "fa-chalkboard", "blue"], ["Campus bus", "Gate 2", "Moving", "fa-bus", "purple"]],
+            [["Library", "54%", "Quiet", "fa-book-open", "green"], ["Canteen queue", "7 min", "Low", "fa-utensils", "yellow"], ["Empty classrooms", "5 rooms", "Available", "fa-chalkboard", "blue"], ["Campus bus", "Library stop", "Arriving", "fa-bus", "purple"]],
+            [["Library", "81%", "Busy", "fa-book-open", "green"], ["Canteen queue", "18 min", "High", "fa-utensils", "yellow"], ["Empty classrooms", "2 rooms", "Limited", "fa-chalkboard", "blue"], ["Campus bus", "Gate 1", "Moving", "fa-bus", "purple"]]
         ];
+        const places = samples[Number(localStorage.getItem("campus_pulse_sample") || 0) % samples.length];
         return places.map(p => `<div class="smart-pulse-card">
             <div class="smart-pulse-icon ${p[4]}"><i class="fa-solid ${p[3]}"></i></div>
             <div><span>${p[0]}</span><strong>${p[1]}</strong><small>${p[2]}</small></div>
@@ -149,10 +149,29 @@ const SmartCampusModule = {
         const items = [["Scientific calculator", "Available · Engineering block", "fa-calculator"],
                        ["Lab coat", "Available · Chemistry lab", "fa-shirt"],
                        ["DBMS textbook", "Available · Library area", "fa-book"]];
-        return items.map((it, i) => `<div class="smart-borrow-item"><div class="smart-borrow-icon"><i class="fa-solid ${it[2]}"></i></div><div><strong>${it[0]}</strong><small>${it[1]}</small></div><button class="btn btn-sm btn-secondary" data-borrow="${i}">Request</button></div>`).join("");
+        let requests = [];
+        let profile = {};
+        try { requests = JSON.parse(localStorage.getItem("campus_borrow_requests") || "[]"); } catch {}
+        try { profile = JSON.parse(localStorage.getItem("campusos_user") || "{}"); } catch {}
+        const by = profile.name || "Campus Student";
+        return items.map((it, i) => {
+            const requested = requests.some(r => r.itemIndex === i && r.by === by && r.status === "pending");
+            return `<div class="smart-borrow-item"><div class="smart-borrow-icon"><i class="fa-solid ${it[2]}"></i></div><div><strong>${it[0]}</strong><small>${it[1]}</small></div><button class="btn btn-sm btn-secondary" data-borrow="${i}" ${requested ? "disabled" : ""}>${requested ? "Requested" : "Request"}</button></div>`;
+        }).join("");
     },
 
     init() {
+        let profile = {};
+        try { profile = JSON.parse(localStorage.getItem("campusos_user") || "{}"); } catch {}
+        const displayName = profile.name || (CampusState.data.user && CampusState.data.user.name) || "Campus Student";
+        const displayCourse = profile.course || (CampusState.data.user && CampusState.data.user.course) || "Student";
+        const nameEl = document.getElementById("smartPassportName");
+        const courseEl = document.getElementById("smartPassportCourse");
+        const initialsEl = document.getElementById("smartPassportInitials");
+        if (nameEl) nameEl.textContent = displayName;
+        if (courseEl) courseEl.textContent = `${profile.role || "Student"} • ${displayCourse}`;
+        if (initialsEl) initialsEl.textContent = displayName.split(/\\s+/).filter(Boolean).slice(0,2).map(x=>x[0].toUpperCase()).join("") || "CS";
+
         const target = document.getElementById("careerTarget");
         const renderSkills = () => {
             const plans = {
@@ -173,9 +192,11 @@ const SmartCampusModule = {
             const total = Math.max(0, Number(document.getElementById("totalInput").value) || 0);
             const skip = Math.max(0, Number(document.getElementById("skipInput").value) || 0);
             const extra = Math.max(0, Number(document.getElementById("extraInput").value) || 0);
-            const newTotal = total + skip + extra;
-            const newAttended = Math.min(newTotal, attended + extra);
-            const pct = newTotal ? (newAttended / newTotal * 100) : 0;
+            const safeTotal = Math.max(total, attended);
+            const safeAttended = Math.min(attended, safeTotal);
+            const newTotal = safeTotal + skip + extra;
+            const newAttended = safeAttended + extra;
+            const pct = newTotal ? Math.min(100, newAttended / newTotal * 100) : 0;
             const el = document.getElementById("attendanceResult");
             el.textContent = `After your plan: ${pct.toFixed(1)}%`;
             el.className = "smart-simulator-result " + (pct >= 75 ? "safe" : "risk");
@@ -185,8 +206,10 @@ const SmartCampusModule = {
         updateAttendance();
 
         document.getElementById("pulseRefresh").addEventListener("click", () => {
+            const next = (Number(localStorage.getItem("campus_pulse_sample") || 0) + 1) % 3;
+            localStorage.setItem("campus_pulse_sample", String(next));
             document.getElementById("pulseGrid").innerHTML = this.pulseCards();
-            Toast.show("Demo campus pulse refreshed.", "info");
+            Toast.show("Demo campus pulse refreshed with a new sample snapshot.", "info");
         });
 
         document.getElementById("examGenerate").addEventListener("click", () => {
@@ -198,7 +221,9 @@ const SmartCampusModule = {
         });
 
         document.getElementById("passportGenerate").addEventListener("click", () => {
-            document.getElementById("passportResult").innerHTML = `<strong>Campus Skill Passport · Demo</strong><br>Profile ID: CAMPUS-DEMO-2048<br>Includes: 2 projects · 3 certificates · DSA progress<br><small>QR verification/signing is not connected in this prototype.</small>`;
+            const safeName = this.escape(displayName);
+            const safeCourse = this.escape(displayCourse);
+            document.getElementById("passportResult").innerHTML = `<strong>Campus Skill Passport · Demo</strong><br>Name: ${safeName}<br>Course: ${safeCourse}<br>Profile ID: CAMPUS-DEMO-${String((profile.email || "2048").length * 137).padStart(4,"0")}<br>Includes: 2 projects · 3 certificates · DSA progress<br><small>QR verification/signing is not connected in this prototype.</small>`;
             Toast.show("Demo passport preview created.", "success");
         });
 
@@ -215,7 +240,18 @@ const SmartCampusModule = {
         });
 
         document.querySelectorAll("[data-borrow]").forEach(btn => btn.addEventListener("click", () => {
-            Toast.show("Demo request noted. Campus login and owner approval are needed for real requests.", "info");
+            const itemIndex = Number(btn.dataset.borrow);
+            let requests = [];
+            let profile = {};
+            try { requests = JSON.parse(localStorage.getItem("campus_borrow_requests") || "[]"); } catch {}
+            try { profile = JSON.parse(localStorage.getItem("campusos_user") || "{}"); } catch {}
+            const by = profile.name || "Campus Student";
+            if (requests.some(r => r.itemIndex === itemIndex && r.by === by && r.status === "pending")) return;
+            requests.push({ id: Date.now(), itemIndex, by, status: "pending", createdAt: new Date().toISOString() });
+            localStorage.setItem("campus_borrow_requests", JSON.stringify(requests));
+            btn.textContent = "Requested";
+            btn.disabled = true;
+            Toast.show("Demo borrow request saved. Owner approval is not connected.", "info");
         }));
     },
 

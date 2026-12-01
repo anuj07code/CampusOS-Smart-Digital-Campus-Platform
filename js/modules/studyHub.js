@@ -2,9 +2,9 @@
 const StudyHub = {
     tab: "planner", left: 1500, running: false, timer: null, role: "Backend developer",
     deadlines: [
-        ["DBMS assignment 4", "2026-11-30", 3], ["OS lab record", "2026-12-01", 2], ["CN mid-term", "2026-12-02", 5],
-        ["ML mini project demo", "2026-12-03", 4], ["DAA quiz", "2026-12-04", 2], ["CodeStorm hackathon", "2026-12-05", 3],
-        ["ML assignment 2", "2026-12-10", 2], ["DBMS viva", "2026-12-17", 3]
+        ["DBMS assignment 4", "2026-12-02", 3], ["OS lab record", "2026-12-03", 2], ["CN mid-term", "2026-12-04", 5],
+        ["ML mini project demo", "2026-12-05", 4], ["DAA quiz", "2026-12-06", 2], ["CodeStorm hackathon", "2026-12-07", 3],
+        ["ML assignment 2", "2026-12-12", 2], ["DBMS viva", "2026-12-19", 3]
     ],
     roles: {
         "Backend developer": { SQL: 80, "Node.js": 70, "System design": 60, DSA: 70, "REST APIs": 70 },

@@ -1,1 +1,107 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Create account | CampusOS</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"><link rel="stylesheet" href="css/social.css"></head><body class="social-page"><main class="soc-auth-wrap"><section class="soc-auth-side"><a class="soc-brand" href="index.html"><span class="soc-logo"><i class="fa-solid fa-graduation-cap"></i></span>Campus<span>OS</span></a><div class="soc-kicker" style="margin-top:55px">Join the campus network</div><h1>Your next skill<br>starts with a peer.</h1><p>Create your student profile, exchange skills, share notes, find project teammates and connect with alumni.</p><div class="soc-auth-points"><span>✦ Peer learning and Campus Credits</span><span>✦ Notes and study circles</span><span>✦ Senior mentorship and alumni circles</span></div></section><section class="soc-auth-main"><div class="soc-auth-box"><span class="soc-chip">Free student account</span><h2 style="margin-top:18px">Create your account</h2><p>Set up your CampusOS profile in a minute.</p><div class="soc-alert" id="authAlert"></div><form class="soc-form" data-auth-form="signup"><label>Full name<input class="soc-input" name="name" required placeholder="Your name" autocomplete="name"></label><label>College email<input class="soc-input" type="email" name="email" required placeholder="you@college.edu" autocomplete="email"></label><div class="soc-form-grid"><label>Course / Branch<input class="soc-input" name="course" required placeholder="B.Tech CSE"></label><label>Account type<select class="soc-select" name="role"><option value="student">Student</option><option value="senior">Senior</option><option value="alumni">Alumni</option></select></label></div><label>Password<input class="soc-input" type="password" name="password" required minlength="6" placeholder="At least 6 characters" autocomplete="new-password"></label><button class="soc-btn primary" style="justify-content:center;padding:14px">Create account <i class="fa-solid fa-arrow-right"></i></button></form><div class="soc-auth-foot">Already have an account? <a href="login.html">Sign in</a><br><br><a href="index.html">← Back to dashboard</a></div><p style="font-size:11px;margin-top:18px;color:#71839f">Demo only: account data is stored locally in this browser, not securely on a server.</p></div></section></main><script src="js/auth.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Create account | CampusOS</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/social.css" />
+  </head>
+  <body class="social-page">
+    <main class="soc-auth-wrap">
+      <section class="soc-auth-side">
+        <a class="soc-brand" href="index.html"
+          ><span class="soc-logo"
+            ><i class="fa-solid fa-graduation-cap"></i></span
+          >Campus<span>OS</span></a
+        >
+        <div class="soc-kicker" style="margin-top: 55px">
+          Join the campus network
+        </div>
+        <h1>Your next skill<br />starts with a peer.</h1>
+        <p>
+          Create your student profile, exchange skills, share notes, find
+          project teammates and connect with alumni.
+        </p>
+        <div class="soc-auth-points">
+          <span>✦ Peer learning and Campus Credits</span
+          ><span>✦ Notes and study circles</span
+          ><span>✦ Senior mentorship and alumni circles</span>
+        </div>
+      </section>
+      <section class="soc-auth-main">
+        <div class="soc-auth-box">
+          <span class="soc-chip">Free student account</span>
+          <h2 style="margin-top: 18px">Create your account</h2>
+          <p>Set up your CampusOS profile in a minute.</p>
+          <div class="soc-alert" id="authAlert"></div>
+          <form class="soc-form" data-auth-form="signup">
+            <label
+              >Full name<input
+                class="soc-input"
+                name="name"
+                required
+                placeholder="Your name"
+                autocomplete="name" /></label
+            ><label
+              >College email<input
+                class="soc-input"
+                type="email"
+                name="email"
+                required
+                placeholder="you@college.edu"
+                autocomplete="email"
+            /></label>
+            <div class="soc-form-grid">
+              <label
+                >Course / Branch<input
+                  class="soc-input"
+                  name="course"
+                  required
+                  placeholder="B.Tech CSE" /></label
+              ><label
+                >Account type<select class="soc-select" name="role">
+                  <option value="student">Student</option>
+                  <option value="senior">Senior</option>
+                  <option value="alumni">Alumni</option>
+                </select></label
+              >
+            </div>
+            <label
+              >Password<input
+                class="soc-input"
+                type="password"
+                name="password"
+                required
+                minlength="6"
+                placeholder="At least 6 characters"
+                autocomplete="new-password" /></label
+            ><button
+              class="soc-btn primary"
+              style="justify-content: center; padding: 14px"
+            >
+              Create account <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </form>
+          <div class="soc-auth-foot">
+            Already have an account? <a href="login.html">Sign in</a
+            ><br /><br /><a href="index.html">← Back to dashboard</a>
+          </div>
+          <p style="font-size: 11px; margin-top: 18px; color: #71839f">
+            Demo only: account data is stored locally in this browser, not
+            securely on a server.
+          </p>
+        </div>
+      </section>
+    </main>
+    <script src="js/auth.js"></script>
+  </body>
+</html>
